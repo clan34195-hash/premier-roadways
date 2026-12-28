@@ -1,0 +1,902 @@
+/* =========================================================================
+   [PR] PREMIER ROADWAYS — Executive Carbon & Electric Lime Theme Styles
+   ========================================================================= */
+
+html,
+body {
+  background-color: #0a0a0c;
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Thin Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c2c34;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #eaf5a0;
+}
+
+/* Animated Shimmer Bar */
+@keyframes progressFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-progress-flow {
+  background-size: 200% 100%;
+  animation: progressFlow 2.6s linear infinite;
+}
+
+/* Liquid Wave Animation for Fuel Gauge */
+@keyframes waveSlide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-liquid-wave {
+  animation: waveSlide 3.4s linear infinite;
+}
+
+/* Subtle Monochrome Black & White Background Textures & Ambient Artwork */
+.canvas-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(640px circle at 10% 0%, rgba(255, 255, 255, 0.045), transparent 65%),
+    radial-gradient(560px circle at 92% 4%, rgba(226, 232, 240, 0.032), transparent 62%);
+}
+
+.canvas-geo-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.85) 0.75px, transparent 0.75px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+  background-size: 16px 16px, 64px 64px, 64px 64px;
+}
+
+.canvas-grain-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* 60fps Hardware-Accelerated Keyframes (transform & opacity only) */
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glossSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-section-gloss {
+  position: relative;
+}
+
+.animate-section-gloss::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  background: linear-gradient(105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.02) 35%,
+      rgba(255, 255, 255, 0.068) 50%,
+      rgba(255, 255, 255, 0.02) 65%,
+      transparent 100%);
+  animation: glossSweep 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate-modal-pop,
+.animate-scale-in {
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+@keyframes drawerSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-drawer-slide-up {
+  animation: drawerSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* 60fps GPU-Composited Sidebar Entrance & Hover Transitions (transform & opacity only) */
+@keyframes sidebarEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sidebar-shell {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-inner {
+  animation: sidebarEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.sidebar-nav-btn {
+  position: relative;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: scale(1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-nav-btn::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  box-shadow: 0 0 20px rgba(254, 240, 138, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-nav:hover .sidebar-nav-btn:not(:hover) {
+  filter: blur(1.2px);
+  opacity: 0.4;
+  transform: scale(0.96);
+}
+
+.sidebar-nav-btn:hover {
+  filter: blur(0px);
+  opacity: 1;
+  transform: scale(1.16);
+}
+
+.sidebar-nav-btn:hover::after,
+.sidebar-nav-btn.is-active::after {
+  opacity: 1;
+}
+
+.sidebar-nav-btn.is-active {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.sidebar-nav-btn:active {
+  transform: scale(1.02);
+}
+
+/* Cinematic Focal Blur Mode */
+.cinematic-target {
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+.cinematic-blurred {
+  filter: blur(2px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Tactile Hover & Click Micro-Interaction */
+button,
+a,
+[class*="transition-all"],
+[class*="transition-colors"],
+[class*="transition-transform"] {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:active {
+  transform: scale3d(0.98, 0.98, 1);
+}
+
+/* Matte Carbon Card Surface */
+.glass-card {
+  background: #141417;
+  border: 1px solid #242429;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 16px 32px -12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+/* Floating Glassmorphic Overlay Card on Map */
+.map-overlay-card {
+  background: rgba(20, 20, 23, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Leaflet Overrides for Matte Carbon Dark Theme */
+.leaflet-container {
+  background: #0a0a0c;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-tile-pane {
+  transition: filter 0.3s ease;
+}
+
+.map-dark-filter .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(95%) saturate(75%);
+}
+
+.map-dark-filter .leaflet-layer:not(.leaflet-tile-pane),
+.map-dark-filter .leaflet-marker-pane,
+.map-dark-filter .leaflet-overlay-pane {
+  filter: none !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 10, 12, 0.78) !important;
+  color: #64748b !important;
+  font-size: 9px !important;
+  backdrop-filter: blur(6px);
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #eaf5a0 !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(20, 20, 23, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: #242429 !important;
+  backdrop-filter: blur(10px);
+}
+
+.leaflet-control-zoom a:hover {
+  background: #eaf5a0 !important;
+  color: #0a0a0c !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #141417 !important;
+  color: #f8fafc !important;
+  border: 1px solid #242429;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+}
+
+/* Silky-Smooth Gliding Truck Marker Motion */
+.leaflet-marker-icon {
+  transition: transform 0.95s linear;
+  will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-marker-icon,
+.leaflet-dragging .leaflet-marker-icon {
+  transition: none !important;
+}
+
+.pr-truck-rotator {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Custom Marker Pulse */
+@keyframes markerPing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.truck-ping {
+  animation: markerPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Accessibility: Respect prefers-reduced-motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-section-gloss::after {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   DRAG MODE (Section Reordering Handles, Active States & Drop Indicators)
+   ========================================================================= */
+.drag-section-wrapper {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.drag-section-wrapper.is-dragging {
+  opacity: 0.5;
+  transform: scale(0.992);
+}
+
+.drag-section-wrapper.is-drag-mode {
+  border-radius: 1rem;
+  outline: 1px dashed rgba(234, 245, 160, 0.35);
+  outline-offset: 2px;
+  padding: 2px;
+}
+
+html.light-mode .drag-section-wrapper.is-drag-mode {
+  outline-color: rgba(15, 23, 42, 0.24);
+}
+
+.drag-handle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.35rem;
+  border-radius: 0.75rem;
+  background: rgba(234, 245, 160, 0.1);
+  border: 1px solid rgba(234, 245, 160, 0.35);
+  color: #eaf5a0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.drag-handle-bar:hover {
+  background: rgba(234, 245, 160, 0.18);
+  border-color: rgba(234, 245, 160, 0.65);
+}
+
+.drag-handle-bar:active {
+  cursor: grabbing;
+}
+
+html.light-mode .drag-handle-bar {
+  background: rgba(217, 249, 157, 0.45);
+  border-color: #a3e635;
+  color: #365314;
+}
+
+html.light-mode .drag-handle-bar:hover {
+  background: rgba(217, 249, 157, 0.75);
+  border-color: #65a30d;
+}
+
+.drag-drop-indicator {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f59e0b, #eaf5a0, #22c55e);
+  box-shadow: 0 0 14px rgba(234, 245, 160, 0.8);
+  margin: 0.25rem 0;
+  pointer-events: none;
+}
+
+html.light-mode .drag-drop-indicator {
+  background: linear-gradient(90deg, #d97706, #65a30d, #16a34a);
+  box-shadow: 0 0 10px rgba(101, 163, 13, 0.45);
+}
+
+.drag-nudge-btn {
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.375rem;
+  background: rgba(10, 10, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 10px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.drag-nudge-btn:hover:not(:disabled) {
+  background: #eaf5a0;
+  color: #0a0a0c;
+  border-color: #eaf5a0;
+}
+
+.drag-nudge-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+html.light-mode .drag-nudge-btn {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html.light-mode .drag-nudge-btn:hover:not(:disabled) {
+  background: #0f172a;
+  color: #eaf5a0;
+  border-color: #0f172a;
+}
+
+/* =========================================================================
+   LIGHT MODE THEME (html.light-mode — #f4f5f7 canvas, #ffffff cards, #e2e8f0 borders)
+   ========================================================================= */
+html.light-mode,
+html.light-mode body {
+  background-color: #f4f5f7;
+  color: #0f172a;
+}
+
+html.light-mode ::-webkit-scrollbar-track {
+  background: #f4f5f7;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #65a30d;
+}
+
+/* Soft Daylight Ambient Textures */
+html.light-mode .canvas-ambient-glow {
+  background-image:
+    radial-gradient(640px circle at 10% 0%, rgba(234, 245, 160, 0.25), transparent 65%),
+    radial-gradient(560px circle at 92% 4%, rgba(148, 163, 184, 0.14), transparent 62%);
+}
+
+html.light-mode .canvas-geo-grid {
+  opacity: 0.055;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.55) 0.75px, transparent 0.75px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.18) 1px, transparent 1px);
+}
+
+html.light-mode .canvas-grain-noise {
+  opacity: 0.015;
+}
+
+html.light-mode .animate-section-gloss::after {
+  background: linear-gradient(105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.15) 35%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.15) 65%,
+      transparent 100%);
+}
+
+/* Core Surface Overrides */
+html.light-mode .glass-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 26px -12px rgba(15, 23, 42, 0.1);
+}
+
+html.light-mode .glass-card:hover {
+  border-color: #cbd5e1;
+}
+
+html.light-mode .map-overlay-card {
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.28);
+}
+
+html.light-mode .bg-\[\#0a0a0c\],
+html.light-mode .bg-\[\#0a0a0c\]\/95 {
+  background-color: #f4f5f7;
+}
+
+html.light-mode .bg-\[\#0a0a0c\]\/90 {
+  background-color: rgba(255, 255, 255, 0.93);
+}
+
+html.light-mode .bg-\[\#0a0a0c\]\/75 {
+  background-color: rgba(248, 250, 252, 0.92);
+}
+
+html.light-mode .bg-\[\#0e0e11\] {
+  background-color: #f8fafc;
+}
+
+html.light-mode .bg-\[\#0e0e11\]\/88,
+html.light-mode .bg-\[\#0e0e11\]\/90,
+html.light-mode .bg-\[\#0e0e11\]\/95 {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+html.light-mode .bg-\[\#141417\],
+html.light-mode .bg-\[\#141417\]\/90,
+html.light-mode .bg-\[\#141417\]\/95 {
+  background-color: #ffffff;
+}
+
+html.light-mode .bg-\[\#242429\] {
+  background-color: #e2e8f0;
+}
+
+html.light-mode .hover\:bg-\[\#242429\]:hover,
+html.light-mode .hover\:bg-\[\#1e1e24\]:hover {
+  background-color: #e2e8f0;
+}
+
+html.light-mode .hover\:bg-white\/\[0\.02\]:hover,
+html.light-mode .hover\:bg-white\/\[0\.03\]:hover,
+html.light-mode .hover\:bg-white\/15:hover {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+html.light-mode .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+/* Soft Modal Backdrops */
+html.light-mode .bg-black\/75,
+html.light-mode .bg-black\/80 {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+/* Crisp Light Borders */
+html.light-mode .border-\[\#242429\],
+html.light-mode .border-\[\#2c2c34\],
+html.light-mode .border-\[\#2a2a32\],
+html.light-mode .border-\[\#383842\] {
+  border-color: #e2e8f0;
+}
+
+html.light-mode .border-white\/10,
+html.light-mode .border-white\/15 {
+  border-color: #e2e8f0;
+}
+
+html.light-mode .divide-\[\#242429\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0;
+}
+
+/* Text Hierarchy */
+html.light-mode .text-white,
+html.light-mode .text-slate-100,
+html.light-mode .text-slate-200 {
+  color: #0f172a;
+}
+
+html.light-mode .text-slate-300 {
+  color: #334155;
+}
+
+html.light-mode .text-slate-400 {
+  color: #475569;
+}
+
+html.light-mode .text-slate-500 {
+  color: #64748b;
+}
+
+html.light-mode .hover\:text-white:hover {
+  color: #0f172a;
+}
+
+/* Keep white text on solid dark/danger/primary buttons & badges */
+html.light-mode .bg-\[\#ef4444\],
+html.light-mode .bg-\[\#ef4444\] .text-white,
+html.light-mode button.bg-\[\#ef4444\],
+html.light-mode span.bg-\[\#ef4444\] {
+  color: #ffffff;
+}
+
+/* High-Contrast Soft-Lime / Amber / Emerald / Rose / Cyan / Indigo Accents on Light Surfaces */
+html.light-mode .text-\[\#eaf5a0\] {
+  color: #3f6212;
+}
+
+html.light-mode .text-\[\#fef08a\] {
+  color: #854d0e;
+}
+
+html.light-mode .text-\[\#fbbf24\],
+html.light-mode .text-\[\#f59e0b\] {
+  color: #b45309;
+}
+
+html.light-mode .text-\[\#22c55e\] {
+  color: #15803d;
+}
+
+html.light-mode .text-\[\#ef4444\],
+html.light-mode .text-\[\#fca5a5\] {
+  color: #b91c1c;
+}
+
+html.light-mode .text-cyan-300,
+html.light-mode .text-cyan-200 {
+  color: #0e7490;
+}
+
+html.light-mode .text-amber-200 {
+  color: #92400e;
+}
+
+html.light-mode .text-\[\#a5b4fc\],
+html.light-mode .text-\[\#818cf8\] {
+  color: #4338ca;
+}
+
+html.light-mode .text-\[\#2dd4bf\] {
+  color: #0f766e;
+}
+
+/* Preserve dark high-contrast text on solid soft-lime / amber fills */
+html.light-mode .bg-\[\#eaf5a0\],
+html.light-mode .bg-\[\#fbbf24\],
+html.light-mode .bg-\[\#f59e0b\],
+html.light-mode .bg-\[\#fef08a\] {
+  color: #0f172a;
+}
+
+html.light-mode .bg-\[\#eaf5a0\] {
+  border-color: #a3e635;
+}
+
+html.light-mode .bg-\[\#eaf5a0\]:hover {
+  background-color: #d9f99d;
+}
+
+/* Active White Pills (Sidebar Active Icon / Board-List Toggle) -> Deep Slate w/ Lime in Light Mode */
+html.light-mode .sidebar-nav-btn.is-active,
+html.light-mode button.bg-white.text-\[\#0a0a0c\] {
+  background-color: #0f172a !important;
+  color: #eaf5a0 !important;
+  border-color: #0f172a !important;
+}
+
+html.light-mode .sidebar-nav-btn::after {
+  box-shadow: 0 0 14px rgba(101, 163, 13, 0.35);
+}
+
+html.light-mode .bg-\[\#eaf5a0\]\/12,
+html.light-mode .bg-\[\#eaf5a0\]\/15 {
+  background-color: rgba(217, 249, 157, 0.55);
+}
+
+html.light-mode .bg-\[\#fbbf24\]\/15,
+html.light-mode .bg-\[\#f59e0b\]\/12,
+html.light-mode .bg-\[\#f59e0b\]\/15,
+html.light-mode .bg-\[\#f59e0b\]\/20 {
+  background-color: rgba(254, 243, 199, 0.85);
+}
+
+html.light-mode .bg-\[\#22c55e\]\/10,
+html.light-mode .bg-\[\#22c55e\]\/15,
+html.light-mode .bg-\[\#22c55e\]\/20 {
+  background-color: rgba(220, 252, 231, 0.9);
+}
+
+html.light-mode .bg-\[\#ef4444\]\/10,
+html.light-mode .bg-\[\#ef4444\]\/15,
+html.light-mode .bg-\[\#ef4444\]\/20 {
+  background-color: rgba(254, 226, 226, 0.9);
+}
+
+html.light-mode .bg-cyan-500\/20 {
+  background-color: rgba(207, 250, 254, 0.9);
+}
+
+html.light-mode .bg-\[\#6366f1\]\/15 {
+  background-color: rgba(224, 231, 255, 0.9);
+}
+
+/* Form Controls */
+html.light-mode input,
+html.light-mode select,
+html.light-mode textarea {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+  color: #64748b;
+}
+
+/* SVG Gauges & Performance Chart Readability in Light Mode */
+html.light-mode .leaflet-container {
+  background: #e2e8f0;
+}
+
+html.light-mode .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #475569 !important;
+}
+
+html.light-mode .leaflet-control-attribution a {
+  color: #3f6212 !important;
+}
+
+html.light-mode .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light-mode .leaflet-control-zoom a:hover {
+  background: #0f172a !important;
+  color: #eaf5a0 !important;
+}
+
+html.light-mode .leaflet-popup-content-wrapper,
+html.light-mode .leaflet-popup-tip {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+html.light-mode svg path[stroke="#242429"],
+html.light-mode svg line[stroke="#242429"],
+html.light-mode svg circle[stroke="#242429"] {
+  stroke: #cbd5e1;
+}
+
+html.light-mode svg circle[stroke="#2a2a32"] {
+  stroke: #94a3b8;
+}
+
+html.light-mode svg polygon[fill="#f8fafc"] {
+  fill: #0f172a;
+}
+
+html.light-mode svg circle[fill="#f8fafc"] {
+  fill: #0f172a;
+}
+
+html.light-mode svg text[fill="#eaf5a0"] {
+  fill: #3f6212;
+}
+
+html.light-mode svg text[fill="#fef08a"] {
+  fill: #854d0e;
+}
+
+html.light-mode svg text[fill="#64748b"] {
+  fill: #475569;
+}
+
+html.light-mode svg circle[stroke="#0a0a0c"] {
+  stroke: #ffffff;
+}
+
+html.light-mode .animate-liquid-wave {
+  opacity: 0.92;
+}
+
+html.light-mode .drop-shadow {
+  filter: none;
+}
